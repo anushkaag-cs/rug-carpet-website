@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Bunkar Rugs Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none">
+        <rect x="2" y="2" width="36" height="36" rx="3" fill="#F4EEE0"/>
+        <rect x="8" y="8" width="24" height="24" fill="none" stroke="#C99A2E" stroke-width="2"/>
+        <circle cx="20" cy="20" r="6" fill="#A6323B"/>
+      </svg>
+      <span>Bunkar Admin</span>
+    </div>
+    <nav class="side-nav">
+      <button class="tab-btn active" data-tab="products">🧵 <span class="label">Rugs / Products</span></button>
+      <button class="tab-btn" data-tab="inquiries">✉️ <span class="label">Inquiries</span></button>
+      <button class="tab-btn" data-tab="settings">⚙️ <span class="label">Settings</span></button>
+    </nav>
+    <a href="/" target="_blank" class="btn btn-ghost logout" style="margin-bottom:8px; color:#F4EEE0; border-color:rgba(244,238,224,0.25);">↗ Website Dekhein</a>
+    <button id="logoutBtn" class="btn btn-danger">Logout</button>
+  </aside>
+
+  <main class="main">
+    <!-- PRODUCTS TAB -->
+    <section id="tab-products">
+      <div class="main-header">
+        <div>
+          <h1>Rugs / Products</h1>
+          <p>Naye rug add karein ya existing rugs edit karein — website par turant show honge.</p>
+        </div>
+        <button class="btn btn-secondary" id="addProductBtn">+ Naya Rug Add Karein</button>
+      </div>
+
+      <div class="stat-cards">
+        <div class="stat-card"><span>Total Rugs</span><strong id="statTotal">0</strong></div>
+        <div class="stat-card"><span>Featured</span><strong id="statFeatured">0</strong></div>
+        <div class="stat-card"><span>Out of Stock</span><strong id="statOut">0</strong></div>
+        <div class="stat-card"><span>Naye Inquiries</span><strong id="statInquiries">0</strong></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Sabhi Rugs</h2>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Rug</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="productsTableBody">
+            <tr class="empty-row"><td colspan="5">Load ho raha hai...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INQUIRIES TAB -->
+    <section id="tab-inquiries" style="display:none;">
+      <div class="main-header">
+        <div>
+          <h1>Customer Inquiries</h1>
+          <p>Website ke contact form se aayi hui inquiries.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Sabhi Inquiries</h2></div>
+        <table>
+          <thead>
+            <tr><th>Naam</th><th>Contact</th><th>Message</th><th>Date</th><th></th></tr>
+          </thead>
+          <tbody id="inquiriesTableBody">
+            <tr class="empty-row"><td colspan="5">Load ho raha hai...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section id="tab-settings" style="display:none;">
+      <div class="main-header">
+        <div>
+          <h1>Settings</h1>
+          <p>Apna admin password change karein.</p>
+        </div>
+      </div>
+      <div class="panel" style="padding: 26px; max-width: 420px;">
+        <div id="settingsAlert"></div>
+        <form id="passwordForm">
+          <div class="form-row">
+            <label>Current Password</label>
+            <input type="password" id="currentPassword" required>
+          </div>
+          <div class="form-row">
+            <label>Naya Password (kam se kam 6 characters)</label>
+            <input type="password" id="newPassword" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-secondary">Password Update Karein</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Product add/edit drawer -->
+<div class="drawer-overlay" id="drawerOverlay">
+  <div class="drawer">
+    <h2 id="drawerTitle">Naya Rug Add Karein</h2>
+    <form id="productForm">
+      <input type="hidden" id="productId">
+      <div class="form-row">
+        <label>Rug Ka Naam *</label>
+        <input type="text" id="fName" required placeholder="e.g. Zainab Persian Medallion">
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Category *</label>
+          <input type="text" id="fCategory" required placeholder="e.g. Persian Rugs" list="categoryList">
+          <datalist id="categoryList"></datalist>
+        </div>
+        <div class="form-row">
+          <label>Price (₹) *</label>
+          <input type="number" id="fPrice" required min="0" placeholder="24999">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="form-row">
+          <label>Size</label>
+          <input type="text" id="fSize" placeholder="e.g. 6x9 ft">
+        </div>
+        <div class="form-row">
+          <label>Color</label>
+          <input type="text" id="fColor" placeholder="e.g. Madder Red">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Material</label>
+        <input type="text" id="fMaterial" placeholder="e.g. Hand-knotted Wool & Silk">
+      </div>
+      <div class="form-row">
+        <label>Description</label>
+        <textarea id="fDescription" placeholder="Rug ke baare me detail me likhein..."></textarea>
+      </div>
+      <div class="form-row">
+        <label>Rug Image</label>
+        <img id="imgPreview" class="img-preview" style="display:none;">
+        <input type="file" id="fImage" accept="image/*">
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="fFeatured">
+        <label for="fFeatured" style="margin:0;">Featured rug (homepage par highlight hoga)</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="fInStock" checked>
+        <label for="fInStock" style="margin:0;">Stock me available hai</label>
+      </div>
+      <div class="drawer-actions">
+        <button type="submit" class="btn btn-secondary" id="saveBtn">Save Karein</button>
+        <button type="button" class="btn btn-ghost" id="cancelDrawerBtn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

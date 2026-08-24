@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunkar Rugs & Carpets — Handmade Rugs, Seedha Karkhane Se</title>
+<meta name="description" content="Persian, Kilim, Silk aur Jute rugs — hand-knotted, seedha karigaro se aapke ghar tak.">
+<link rel="icon" href="/img/placeholder-rug.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="topbar">🧵 <strong>Free shipping</strong> pure India me &nbsp;|&nbsp; Hand-knotted rugs, seedha karigaro se</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="#home" class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <rect x="2" y="2" width="36" height="36" rx="3" fill="#1B1F3B"/>
+        <rect x="8" y="8" width="24" height="24" fill="none" stroke="#C99A2E" stroke-width="2"/>
+        <circle cx="20" cy="20" r="6" fill="#A6323B"/>
+      </svg>
+      Bunkar Rugs
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Rugs</a></li>
+      <li><a href="#about">Hamare Baare Me</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="/admin">Admin</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Enquiry Bhejein</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="weave-grid"></div>
+  <div class="container">
+    <div>
+      <span class="hero-eyebrow">Est. Karigar Family — 3 Peedhiyon Se</span>
+      <h1>Har dhaage me kahani, <em>har rug me virasat.</em></h1>
+      <p class="lead">Hand-knotted Persian rugs se lekar natural jute weaves tak — hum India ke master weavers se seedhe aapke living room tak rugs pahunchate hain. Koi middleman nahi, sirf asli craftsmanship.</p>
+      <div class="hero-actions">
+        <a href="#shop" class="btn btn-primary">Rugs Dekhein →</a>
+        <a href="#contact" class="btn btn-outline">Custom Order Karein</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="statCount">120+</strong><span>Rug Designs</span></div>
+        <div><strong>15+</strong><span>Saal Ka Experience</span></div>
+        <div><strong>4.8★</strong><span>Customer Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="500" fill="#14172C"/>
+        <rect x="20" y="20" width="360" height="460" fill="none" stroke="#C99A2E" stroke-width="2"/>
+        <rect x="36" y="36" width="328" height="428" fill="none" stroke="#F4EEE0" stroke-width="1" opacity="0.35"/>
+        <g transform="translate(200,180)">
+          <circle r="90" fill="none" stroke="#C99A2E" stroke-width="3"/>
+          <circle r="90" fill="#A6323B" opacity="0.18"/>
+          <circle r="60" fill="none" stroke="#E4C46B" stroke-width="2"/>
+          <circle r="32" fill="#A6323B"/>
+          <g stroke="#E4C46B" stroke-width="2">
+            <path d="M0,-90 L0,-115 M0,90 L0,115 M-90,0 L-115,0 M90,0 L115,0"/>
+          </g>
+        </g>
+        <g transform="translate(200,400)">
+          <ellipse rx="120" ry="18" fill="none" stroke="#C99A2E" stroke-width="2"/>
+          <ellipse rx="90" ry="12" fill="none" stroke="#F4EEE0" stroke-width="1.5" opacity="0.5"/>
+        </g>
+        <g fill="#C99A2E">
+          <circle cx="60" cy="60" r="4"/><circle cx="340" cy="60" r="4"/>
+          <circle cx="60" cy="440" r="4"/><circle cx="340" cy="440" r="4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="thread-divider"></div>
+
+<!-- ============ SHOP / PRODUCTS ============ -->
+<section class="section" id="shop">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Hamara Collection</span>
+        <h2>Har style ke liye ek rug, har room ke liye ek kahani.</h2>
+      </div>
+      <p>Category se filter karein ya seedha search box me apni pasand likhein.</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="chip active" data-cat="All">Sabhi</button>
+      <!-- categories injected by JS -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Rug search karein...">
+        <button id="searchBtn" aria-label="Search">🔍</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <div class="empty-state">Rugs load ho rahe hain...</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section section-alt" id="about">
+  <div class="container about-grid">
+    <div class="about-art">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="400" fill="#7E2530"/>
+        <g stroke="#F4EEE0" stroke-width="1" opacity="0.25">
+          <path d="M0,50 h400 M0,100 h400 M0,150 h400 M0,200 h400 M0,250 h400 M0,300 h400 M0,350 h400"/>
+          <path d="M50,0 v400 M100,0 v400 M150,0 v400 M200,0 v400 M250,0 v400 M300,0 v400 M350,0 v400"/>
+        </g>
+        <g transform="translate(200,200)">
+          <rect x="-90" y="-90" width="180" height="180" fill="none" stroke="#E4C46B" stroke-width="3"/>
+          <circle r="55" fill="#1B1F3B"/>
+          <circle r="30" fill="#C99A2E"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="section-eyebrow">Hamari Kahani</span>
+      <h2 style="font-family:var(--font-display); font-size:clamp(26px,3vw,36px); color:var(--ink); margin-bottom:16px;">3 peedhiyon se hath se bunai, ab aapke ghar tak.</h2>
+      <p style="color:rgba(43,38,32,0.7); max-width:520px;">Hamara safar ek chhote se karkhane se shuru hua, jaha humare dadaji hath se rugs banate the. Aaj hum India bhar ke 200+ karigar families ke saath kaam karte hain — taaki har rug asli, sustainable aur high-quality ho.</p>
+
+      <div class="process-list">
+        <div class="process-item">
+          <span class="num">01</span>
+          <div><h4>Fine Wool & Silk Sourcing</h4><p>Rajasthan aur Kashmir se best quality raw material.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="num">02</span>
+          <div><h4>Hand-Knotting by Master Weavers</h4><p>Ek rug banane me 2-6 mahine tak lagte hain.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="num">03</span>
+          <div><h4>Quality Check & Finishing</h4><p>Har rug hath se check hota hai fringe aur edges ke liye.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="num">04</span>
+          <div><h4>Seedha Aapke Darwaze Tak</h4><p>Safe packaging ke saath pure India me delivery.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section-dark" id="contact">
+  <div class="weave-grid"></div>
+  <div class="container contact-grid" style="position:relative; z-index:2;">
+    <div class="contact-info">
+      <span class="section-eyebrow">Sampark Karein</span>
+      <h3>Apni pasand ka rug batayein, hum quote bhejenge.</h3>
+      <p style="color:rgba(244,238,224,0.7); font-size:14.5px; max-width:420px;">Bulk order, custom size ya design ke liye humse seedha baat karein.</p>
+      <ul class="contact-list">
+        <li><span class="ic">📍</span><div><b>Karkhana / Showroom</b>Rug Bazaar Road, Jaipur, Rajasthan</div></li>
+        <li><span class="ic">📞</span><div><b>Call / WhatsApp</b>+91 98765 43210</div></li>
+        <li><span class="ic">✉️</span><div><b>Email</b>hello@bunkarrugs.example</div></li>
+        <li><span class="ic">🕒</span><div><b>Timing</b>Somvar–Shanivar, 10am – 7pm</div></li>
+      </ul>
+    </div>
+    <form id="contactForm">
+      <div class="form-group">
+        <label for="cName">Aapka Naam *</label>
+        <input type="text" id="cName" name="name" placeholder="Naam likhein" required>
+      </div>
+      <div class="form-group">
+        <label for="cPhone">Phone Number *</label>
+        <input type="tel" id="cPhone" name="phone" placeholder="+91" required>
+      </div>
+      <div class="form-group">
+        <label for="cEmail">Email (optional)</label>
+        <input type="email" id="cEmail" name="email" placeholder="aap@example.com">
+      </div>
+      <div class="form-group">
+        <label for="cMsg">Message</label>
+        <textarea id="cMsg" name="message" placeholder="Aapko kis tarah ka rug chahiye..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Enquiry Bhejein</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-top">
+    <div class="footer-brand">Bunkar Rugs & Carpets</div>
+  </div>
+  <div class="container">
+    <span>© <span id="year"></span> Bunkar Rugs & Carpets. Sabhi rights reserved.</span>
+    <div class="footer-links">
+      <a href="#shop">Rugs</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="/admin">Admin Login</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Product detail modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <!-- injected by JS -->
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

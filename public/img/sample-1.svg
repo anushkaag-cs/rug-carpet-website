@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <rect width="400" height="320" fill="#7E2530"/>
+  <rect x="14" y="14" width="372" height="292" fill="none" stroke="#E4C46B" stroke-width="2"/>
+  <rect x="26" y="26" width="348" height="268" fill="none" stroke="#F4EEE0" stroke-width="1" opacity="0.5"/>
+  <g transform="translate(200,160)">
+    <circle r="70" fill="none" stroke="#E4C46B" stroke-width="3"/>
+    <circle r="70" fill="#1B1F3B" opacity="0.85"/>
+    <circle r="46" fill="none" stroke="#E4C46B" stroke-width="2"/>
+    <circle r="24" fill="#C99A2E"/>
+    <g stroke="#F4EEE0" stroke-width="2" opacity="0.8">
+      <path d="M0,-70 L0,-90 M0,70 L0,90 M-70,0 L-90,0 M70,0 L90,0" />
+      <path d="M-49,-49 L-64,-64 M49,-49 L64,-64 M-49,49 L-64,64 M49,49 L64,64" />
+    </g>
+  </g>
+  <g fill="#E4C46B">
+    <circle cx="40" cy="40" r="5"/><circle cx="360" cy="40" r="5"/>
+    <circle cx="40" cy="280" r="5"/><circle cx="360" cy="280" r="5"/>
+  </g>
+  <g stroke="#F4EEE0" stroke-width="1.5" opacity="0.5" fill="none">
+    <path d="M14,60 h372 M14,260 h372"/>
+  </g>
+</svg>

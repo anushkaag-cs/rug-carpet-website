@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <rect width="400" height="320" fill="#2B2620"/>
+  <g fill="#C99A2E">
+    <rect x="0" y="30" width="400" height="18"/>
+    <rect x="0" y="272" width="400" height="18"/>
+  </g>
+  <g fill="none" stroke="#F4EEE0" stroke-width="2">
+    <polyline points="20,90 60,130 100,90 140,130 180,90 220,130 260,90 300,130 340,90 380,130"/>
+    <polyline points="20,230 60,190 100,230 140,190 180,230 220,190 260,230 300,190 340,230 380,190"/>
+  </g>
+  <g fill="#A6323B">
+    <circle cx="60" cy="160" r="10"/>
+    <circle cx="140" cy="160" r="10"/>
+    <circle cx="220" cy="160" r="10"/>
+    <circle cx="300" cy="160" r="10"/>
+  </g>
+  <g fill="#E4C46B">
+    <rect x="90" y="150" width="20" height="20" transform="rotate(45 100 160)"/>
+    <rect x="170" y="150" width="20" height="20" transform="rotate(45 180 160)"/>
+    <rect x="250" y="150" width="20" height="20" transform="rotate(45 260 160)"/>
+    <rect x="330" y="150" width="20" height="20" transform="rotate(45 340 160)"/>
+    <rect x="10" y="150" width="20" height="20" transform="rotate(45 20 160)"/>
+  </g>
+</svg>

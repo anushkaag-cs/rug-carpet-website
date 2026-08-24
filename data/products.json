@@ -1,0 +1,72 @@
+[
+  {
+    "id": "sample-1",
+    "name": "Zainab Persian Medallion",
+    "category": "Persian Rugs",
+    "material": "Hand-knotted Wool & Silk",
+    "size": "6x9 ft",
+    "color": "Madder Red / Indigo",
+    "price": 24999,
+    "description": "Ek classic Persian medallion design, hath se buna gaya, jisme fine wool aur silk highlights ka istemal hua hai. Living room ke liye statement piece.",
+    "image": "/img/sample-1.svg",
+    "featured": true,
+    "inStock": true,
+    "createdAt": "2026-01-10T10:00:00.000Z"
+  },
+  {
+    "id": "sample-2",
+    "name": "Kutch Kilim Runner",
+    "category": "Handmade Wool",
+    "material": "Pure Wool, Flatweave",
+    "size": "2.5x8 ft",
+    "color": "Mustard / Charcoal",
+    "price": 8499,
+    "description": "Gujarat ke Kutch region ki traditional flatweave technique se banaya gaya runner, hallway aur corridor ke liye perfect.",
+    "image": "/img/sample-2.svg",
+    "featured": true,
+    "inStock": true,
+    "createdAt": "2026-01-12T10:00:00.000Z"
+  },
+  {
+    "id": "sample-3",
+    "name": "Kashmiri Silk Bloom",
+    "category": "Silk Rugs",
+    "material": "100% Mulberry Silk",
+    "size": "5x7 ft",
+    "color": "Ivory / Rose",
+    "price": 39999,
+    "description": "Kashmir ke master weavers dwara banaya gaya luxurious silk rug, floral motifs ke saath, jo har room ko premium touch deta hai.",
+    "image": "/img/sample-3.svg",
+    "featured": true,
+    "inStock": true,
+    "createdAt": "2026-01-14T10:00:00.000Z"
+  },
+  {
+    "id": "sample-4",
+    "name": "Coastal Jute Weave",
+    "category": "Jute & Natural",
+    "material": "Natural Jute & Cotton Border",
+    "size": "4x6 ft",
+    "color": "Sand / Off-White",
+    "price": 5299,
+    "description": "Eco-friendly natural jute rug, casual aur beach-style interiors ke liye durable aur breathable option.",
+    "image": "/img/sample-4.svg",
+    "featured": false,
+    "inStock": true,
+    "createdAt": "2026-01-16T10:00:00.000Z"
+  },
+  {
+    "id": "d27d5b7c-f363-47d8-a0f7-c11fe1249396",
+    "name": "Handwoven Kashmiri Silk Rug",
+    "category": "Silk Rugs",
+    "material": "pure silk",
+    "size": "6x9 ft",
+    "color": "Madder red",
+    "price": 15999,
+    "description": "Elegant handwoven silk rug crafted by skilled artisans from Kashmir. Features intricate floral patterns in rich maroon and gold tones. Perfect for living rooms and formal spaces. Size: 6x9 feet.",
+    "image": "/uploads/020be43c-514e-41fe-8483-3f05744e0876.png",
+    "featured": false,
+    "inStock": true,
+    "createdAt": "2026-08-24T18:48:41.331Z"
+  }
+]

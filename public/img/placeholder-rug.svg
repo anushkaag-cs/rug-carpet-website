@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <rect width="400" height="320" fill="#E9DFC7"/>
+  <g stroke="#C99A2E" stroke-width="2" fill="none" opacity="0.7">
+    <rect x="30" y="30" width="340" height="260"/>
+    <rect x="50" y="50" width="300" height="220"/>
+  </g>
+  <text x="200" y="168" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#A6323B">Image Coming Soon</text>
+</svg>

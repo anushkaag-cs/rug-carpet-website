@@ -16,6 +16,7 @@ const searchInput = document.getElementById('searchInput');
 const searchBtn = document.getElementById('searchBtn');
 
 function formatPrice(n) {
+  if (n === undefined || n === null || n === '' || Number(n) === 0) return '';
   return Number(n).toLocaleString('en-IN');
 }
 
@@ -81,7 +82,7 @@ function renderProducts() {
         <h3>${escapeHtml(p.name)}</h3>
         <div class="product-meta">${escapeHtml(p.size || '')}${p.size && p.material ? ' · ' : ''}${escapeHtml(p.material || '')}</div>
         <div class="product-footer">
-          <span class="price">${formatPrice(p.price)}</span>
+          ${formatPrice(p.price) ? `<span class="price">${formatPrice(p.price)}</span>` : '<span></span>'}
           <button class="view-btn" data-view="${p.id}">Details Dekhein</button>
         </div>
       </div>
@@ -150,7 +151,7 @@ function openModal(id) {
         <div><span>Color</span><b>${escapeHtml(p.color || '—')}</b></div>
         <div><span>Availability</span><b>${p.inStock ? 'In Stock' : 'Out of Stock'}</b></div>
       </div>
-      <div class="price">${formatPrice(p.price)}</div>
+      ${formatPrice(p.price) ? `<div class="price">${formatPrice(p.price)}</div>` : ''}
       <p class="desc">${escapeHtml(p.description || '')}</p>
       <button class="btn btn-dark" id="enquireBtn">Is Rug Ke Liye Enquiry Karein</button>
     </div>

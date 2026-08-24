@@ -42,7 +42,10 @@ tabButtons.forEach(btn => {
 // ===== Products =====
 let products = [];
 
-function formatPrice(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+function formatPrice(n) {
+  if (n === undefined || n === null || n === '' || Number(n) === 0) return '—';
+  return '₹' + Number(n).toLocaleString('en-IN');
+}
 
 async function loadProducts() {
   const res = await fetch('/api/products');

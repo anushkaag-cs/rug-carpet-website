@@ -71,8 +71,8 @@ router.get('/:id', (req, res) => {
 router.post('/', requireAuth, upload.single('image'), (req, res) => {
   const { name, category, material, size, color, price, description, featured, inStock } = req.body;
 
-  if (!name || !category || !price) {
-    return res.status(400).json({ error: 'Name, category aur price zaroori hain.' });
+  if (!name || !category) {
+    return res.status(400).json({ error: 'Name aur category zaroori hain.' });
   }
 
   const products = readData('products.json', []);
@@ -83,7 +83,7 @@ router.post('/', requireAuth, upload.single('image'), (req, res) => {
     material: material || '',
     size: size || '',
     color: color || '',
-    price: Number(price) || 0,
+    price: price !== undefined && price !== '' ? Number(price) : null,
     description: description || '',
     image: req.file ? `/uploads/${req.file.filename}` : '/img/placeholder-rug.svg',
     featured: featured === 'true' || featured === true,
@@ -112,7 +112,7 @@ router.put('/:id', requireAuth, upload.single('image'), (req, res) => {
     material: material ?? existing.material,
     size: size ?? existing.size,
     color: color ?? existing.color,
-    price: price !== undefined ? Number(price) : existing.price,
+    price: price !== undefined ? (price !== '' ? Number(price) : null) : existing.price,
     description: description ?? existing.description,
     featured: featured !== undefined ? (featured === 'true' || featured === true) : existing.featured,
     inStock: inStock !== undefined ? (inStock === 'true' || inStock === true) : existing.inStock

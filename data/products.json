@@ -68,5 +68,19 @@
     "featured": false,
     "inStock": true,
     "createdAt": "2026-08-24T18:48:41.331Z"
+  },
+  {
+    "id": "e0c4a48e-de56-4dde-9ac9-5129e4909c5f",
+    "name": "Kashmiri wool rug",
+    "category": "Handmade Wool",
+    "material": "wool",
+    "size": "5x8 ft",
+    "color": "Madder red",
+    "price": null,
+    "description": "Test rug without price to check optional price feature.",
+    "image": "/uploads/989f875c-edb5-432d-879c-bff82155ce24.png",
+    "featured": false,
+    "inStock": true,
+    "createdAt": "2026-08-24T23:15:35.472Z"
   }
 ]

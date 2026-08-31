@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const session = require('express-session');
+const MongoStore = require('connect-mongo');
 const path = require('path');
 
 const productsRouter = require('./routes/products');
@@ -17,13 +18,16 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'rug-carpet-secret-key-please-change',
   resave: false,
   saveUninitialized: false,
+  store: process.env.MONGODB_URI
+    ? MongoStore.create({ mongoUrl: process.env.MONGODB_URI, dbName: process.env.MONGODB_DB || 'rug_carpet_website' })
+    : undefined,
   cookie: {
     maxAge: 1000 * 60 * 60 * 8, // 8 hours
     httpOnly: true
   }
 }));
 
-// Static files (public website + admin panel + uploaded images)
+// Static files (public website + admin panel)
 app.use(express.static(path.join(__dirname, 'public')));
 
 // API routes
@@ -40,7 +44,14 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🧵 Rug & Carpet website chal raha hai: http://localhost:${PORT}`);
-  console.log(`🔐 Admin panel yaha hai: http://localhost:${PORT}/admin\n`);
-});
+// On Vercel, the platform imports this file as a serverless function and
+// calls the exported app directly — it must NOT call app.listen().
+// Locally (npm start), we still want app.listen() so `node server.js` works.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`\n🧵 Rug & Carpet website chal raha hai: http://localhost:${PORT}`);
+    console.log(`🔐 Admin panel yaha hai: http://localhost:${PORT}/admin\n`);
+  });
+}
+
+module.exports = app;

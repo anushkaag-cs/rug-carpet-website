@@ -1,34 +1,29 @@
-const fs = require('fs');
-const path = require('path');
+const { MongoClient } = require('mongodb');
 
-const DATA_DIR = path.join(__dirname, '..', 'data');
+const uri = process.env.MONGODB_URI;
 
-function ensureFile(fileName, defaultContent) {
-  const filePath = path.join(DATA_DIR, fileName);
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(filePath)) {
-    fs.writeFileSync(filePath, JSON.stringify(defaultContent, null, 2));
-  }
-  return filePath;
+if (!uri) {
+  console.warn('\n⚠️  MONGODB_URI set nahi hai (.env file check karein). Database se connect nahi ho payega.\n');
 }
 
-function readData(fileName, defaultContent = []) {
-  const filePath = ensureFile(fileName, defaultContent);
-  try {
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    return JSON.parse(raw || JSON.stringify(defaultContent));
-  } catch (err) {
-    console.error(`Error reading ${fileName}:`, err.message);
-    return defaultContent;
+let clientPromise;
+
+function getClientPromise() {
+  if (!clientPromise) {
+    const client = new MongoClient(uri);
+    clientPromise = client.connect();
   }
+  return clientPromise;
 }
 
-function writeData(fileName, data) {
-  const filePath = ensureFile(fileName, []);
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
-  return data;
+async function getDb() {
+  const client = await getClientPromise();
+  return client.db(process.env.MONGODB_DB || 'rug_carpet_website');
 }
 
-module.exports = { readData, writeData, ensureFile, DATA_DIR };
+async function getCollection(name) {
+  const db = await getDb();
+  return db.collection(name);
+}
+
+module.exports = { getDb, getCollection, getClientPromise };
